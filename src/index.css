@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Natural Tones customized palette overrides */
+  --color-emerald-50: #F4F6F4;
+  --color-emerald-100: #E8ECE9;
+  --color-emerald-200: #D6E0D9;
+  --color-emerald-350: #A4BCAB;
+  --color-emerald-400: #8A9A8F;
+  --color-emerald-500: #6B8E76;
+  --color-emerald-600: #5A7D66; /* Natural Tones primary */
+  --color-emerald-700: #46624F;
+  --color-emerald-800: #384F3E;
+  --color-emerald-900: #2D3A32; /* Natural Tones secondary black */
+  --color-emerald-950: #1B261F;
+
+  --color-gray-50: #F9F8F4;   /* Natural Tones general page background background */
+  --color-gray-100: #F0EEE9;  /* Creamy soft divider */
+  --color-gray-200: #E0DED7;  /* Primary light border */
+  --color-gray-300: #D0CDC3;
+  --color-gray-400: #8A9A8E;  /* Very muted text / info labels */
+  --color-gray-500: #5C6B61;  /* Muted grey body text */
+  --color-gray-600: #4B584E;
+  --color-gray-700: #3E4B41;
+  --color-gray-800: #2D3A32;  /* Headers & high-contrast elements */
+  --color-gray-900: #222B25;  /* Jet black text */
+  
+  --color-orange-50: #FAF1EA;   /* Natural warm accent */
+  --color-orange-100: #F4DFD0;
+  --color-orange-500: #C2845E;  /* Warm natural copper secondary */
+  --color-orange-600: #B0744F;
+  --color-orange-700: #935E3E;
+}
+
+/* Custom visual micro-animations and style additions */
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+body {
+  background-color: #F9F8F4;
+  color: #334139;
+  font-family: var(--font-sans);
+}
+
+/* Rounded component overlays and specific theme enhancements */
+.rounded-3xl-custom {
+  border-radius: 24px;
+}
+.rounded-4xl-custom {
+  border-radius: 32px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CarbonWise AI",
+  "description": "An award-winning carbon footprint tracker, smart analyzer, and reduction advisor powered by Gemini AI and interactive visualizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
