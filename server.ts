@@ -39,7 +39,7 @@ function getGeminiClient(): GoogleGenAI {
   return aiClient;
 }
 
-async function generateContentWithRetry(params: { model: string; contents: any; config?: any }, retries = 3, initialDelayMs = 1500): Promise<any> {
+async function generateContentWithRetry(params: { model: string; contents: any; config?: any }, retries = 10, initialDelayMs = 5000): Promise<any> {
   let delayMs = initialDelayMs;
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
@@ -50,6 +50,7 @@ async function generateContentWithRetry(params: { model: string; contents: any; 
       const status = error.status || error.code;
       const isRetryable = status === 503 ||
                           status === 429 ||
+                          status === 500 ||
                           errorMsg.includes('503') ||
                           errorMsg.includes('UNAVAILABLE') ||
                           errorMsg.includes('high demand') ||
@@ -58,12 +59,13 @@ async function generateContentWithRetry(params: { model: string; contents: any; 
       if (isRetryable && attempt < retries) {
         console.warn(`[Gemini API] Attempt ${attempt} failed with retryable error: ${errorMsg}. Retrying in ${delayMs}ms...`);
         await new Promise(resolve => setTimeout(resolve, delayMs));
-        delayMs *= 2.5; // Exponential backoff
+        delayMs *= 2.0; // Exponential backoff (doubling)
         continue;
       }
       throw error;
     }
   }
+  throw new Error('Max retries exceeded for Gemini API call.');
 }
 
 // Check if Gemini key is configured
